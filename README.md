@@ -4,6 +4,7 @@
 
 Author: **Hyeon-Geun Oh (오현근)**, Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea · ORCID: [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25415111.svg)](https://doi.org/10.5281/zenodo.25415111)
 [![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
@@ -81,6 +82,22 @@ tar -czvf post-labor-asi-arxiv.tar.gz -C arxiv_bundle .
 - **Python verification (`simulations/verify_model.py`):** 6/6 tests passing (`pytest`), 5 figures generated locally.
 - **Lean 4 (`Formalization/PostLaborEconomy.lean`):** Core syntax carefully drafted over `Rat`; Lean 4 / `lake` was **not** installed in the authoring sandbox VM, so local compilation was not executed.
 - **LaTeX (`paper/paper.tex`):** Verified compiling cleanly with `pdflatex` + `bibtex` (11 pages, zero errors/undefined citations).
+
+## How to Cite
+
+> Oh, H.-G. (2026). *Post-Labor Political Economy, Asymmetric Bargaining, and Endogenous Identity: A Formal Synthesis for the Physical-AI and Superintelligence Transition* (Version v0.1.1). Zenodo. https://doi.org/10.5281/zenodo.25415111
+
+```bibtex
+@software{oh2026postlabor,
+  author       = {Oh, Hyeon-Geun},
+  title        = {Post-Labor Political Economy, Asymmetric Bargaining, and Endogenous Identity: A Formal Synthesis for the Physical-AI and Superintelligence Transition},
+  year         = {2026},
+  version      = {v0.1.1},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25415111},
+  url          = {https://doi.org/10.5281/zenodo.25415111}
+}
+```
 
 ## Licensing
 - **Code, Lean 4 formalization, and scripts:** MIT License.
