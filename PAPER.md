@@ -1,6 +1,8 @@
 # Post-Labor Political Economy, Asymmetric Bargaining, and Endogenous Identity: A Formal Synthesis for the Physical-AI and Superintelligence Transition
 
-**Author:** Hyeon-Geun Oh (Cheongju University, `github.com/ohhyeongeun`)  
+**Author:** Hyeon-Geun Oh (오현근), Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
+**ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)  
+**Repository:** `https://github.com/ohhyeongeun/post-labor-asi-political-economy`  
 **Status:** Working Paper — December 2026  
 **License:** Paper text & figures CC BY 4.0 | Code, Lean 4, & simulations MIT  
 **JEL Codes:** D63, E25, O33, P16, C78, D91
@@ -98,4 +100,4 @@ $$W_{\text{UL}}(\psi) > W_{\text{VR}} \iff \psi > \psi^* \equiv \frac{W_0 + G_{\
 
 ## 5. AI-Assistance Disclosure
 
-Portions of literature verification, LaTeX formatting, Lean 4 drafting, and Python verification scripts were created with AI research assistance and audited for mathematical consistency and verified citations. Before external submission to arXiv, SSRN, or Zenodo, the author should independently review all claims, run local Lean 4 type-checking, and include venue-appropriate AI disclosure.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.

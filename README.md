@@ -2,6 +2,8 @@
 
 **A Formal Synthesis for the Physical-AI and Superintelligence Transition**
 
+Author: **Hyeon-Geun Oh (오현근)**, Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea · ORCID: [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
+
 [![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
@@ -85,4 +87,4 @@ tar -czvf post-labor-asi-arxiv.tar.gz -C arxiv_bundle .
 - **Paper text and figures:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 ## Disclosure
-Drafting, literature verification, LaTeX typesetting, Lean 4 encoding, and simulation code received AI research assistance. No automated submissions to external preprint servers have been made; see `submission/PREPRINT_CHECKLIST.md`.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment. No automated submissions to external preprint servers have been made; see `submission/PREPRINT_CHECKLIST.md`.
