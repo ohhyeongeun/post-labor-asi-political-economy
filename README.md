@@ -31,24 +31,49 @@ This repository contains an original academic working paper, verified BibTeX bib
 └── .gitignore
 ```
 
-## Quick Verification & Building PDF/Figures
+## Quick Verification
 
-Run the numerical verification suite and regenerate all 5 figures:
+Run the numerical verification suite:
 
 ```bash
 pytest -v simulations/verify_model.py
-python3 simulations/verify_model.py
 ```
 
-Compile the LaTeX paper (`paper/paper.tex` + `paper/references.bib`) to PDF after generating figures:
+## LaTeX Build & arXiv / Overleaf Packaging
+
+### 1. Generate the 5 figures and compile locally
+
+`paper/paper.tex` references `../simulations/figures/fig1_labor_share_obsolescence.png` through `fig5_uploading_vs_vr.png`. Generate them from the repository root, then run `pdflatex` + `bibtex` + `pdflatex` × 2 inside `paper/`:
 
 ```bash
+python3 simulations/verify_model.py
+
 cd paper
 pdflatex paper.tex
 bibtex paper
 pdflatex paper.tex
 pdflatex paper.tex
+cd ..
 ```
+
+### 2. Create an arXiv-ready `.tar.gz` bundle
+
+arXiv expects the main `.tex` file at the top level of the archive and prefers relative paths without `../`. Build a clean bundle from the repository root with `paper.tex`, `references.bib`, and the 5 generated figures under `figures/`:
+
+```bash
+rm -rf arxiv_bundle && mkdir -p arxiv_bundle/figures
+cp paper/paper.tex paper/references.bib arxiv_bundle/
+cp simulations/figures/fig1_labor_share_obsolescence.png \
+   simulations/figures/fig2_distribution_welfare.png \
+   simulations/figures/fig3_nash_bargaining_regimes.png \
+   simulations/figures/fig4_endogenous_abundance.png \
+   simulations/figures/fig5_uploading_vs_vr.png \
+   arxiv_bundle/figures/
+sed -i 's|\.\./simulations/figures/|figures/|g' arxiv_bundle/paper.tex
+tar -czvf post-labor-asi-arxiv.tar.gz -C arxiv_bundle .
+```
+
+*(Optional for Overleaf:* upload `post-labor-asi-arxiv.tar.gz` directly as a new project — or zip `paper/` and `simulations/figures/` together to keep the original `../simulations/figures/` paths unchanged — and set `paper.tex` as the main document with `pdfLaTeX`.)
 
 ### Build Status
 - **Python verification (`simulations/verify_model.py`):** 6/6 tests passing (`pytest`), 5 figures generated locally.
