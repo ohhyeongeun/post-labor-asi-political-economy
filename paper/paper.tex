@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{caption}
+% microtype disabled for non-scalable fonts
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Post-Labor Political Economy, Asymmetric Bargaining, and Endogenous Identity:}\\
+\large A Formal Synthesis for the Physical-AI and Superintelligence Transition}
+
+\author{Hyeon-Geun Oh\\
+\small Cheongju University\\
+\small \texttt{github.com/ohhyeongeun}}
+
+\date{Working Paper --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+As embodied artificial intelligence (physical AI) and autonomous cognitive systems expand the automated frontier across both mental and manual tasks, standard macroeconomic, institutional, and philosophical frameworks face structural discontinuities. This working paper develops a unified, formally analyzed synthesis spanning five coupled dimensions of the post-labor and superintelligence transition: (1) task-based labor-share collapse and economic obsolescence of legacy capital (contrasting complementary craft tools against self-contained automated factories and evaluating property-rights persistence versus rent erosion); (2) distributional regimes comparing work-sharing against concentrated production with redistributive transfers under equity--equality trade-offs and myopic political cycles; (3) pre- versus post-superintelligence political economy modeled as asymmetric Nash bargaining over scarce physical, energy, computational, and orbital endowments; (4) endogenous-preference allocation equilibria demonstrating how voluntary shifts in aspiration levels generate perceived abundance under finite physical throughput; and (5) personal identity trade-offs between non-destructive virtual augmentation and destructive mind uploading under Parfitian psychological-continuity weights. Six core theorems are derived analytically, encoded in Lean~4 (\texttt{Formalization/PostLaborEconomy.lean}; core syntax audited, local compiler absent), and verified numerically in Python with accompanying simulation figures.
+\end{abstract}
+
+\noindent\textbf{Keywords:} post-labor economy; task automation; capital obsolescence; asymmetric Nash bargaining; superintelligence governance; endogenous preferences; personal identity; Parfitian continuity.\\
+\textbf{JEL Codes:} D63, E25, O33, P16, C78, D91.
+
+\section{Introduction}
+Technological change has historically reshaped labor markets while preserving a roughly stable aggregate labor share through the creation of new labor-intensive tasks \citep{acemoglu2018race,acemoglu2019automation}. Yet recent empirical evidence documents a secular decline in the global corporate labor share linked to falling relative prices of capital goods \citep{karabarbounis2014global}, and theoretical analyses of transformative AI suggest that sufficiently general automation can break long-run balanced-growth regularities altogether \citep{aghion2019ai,trammell2023economic,korinek2024scenarios}. When AI extends from information processing to embodied robotics (physical AI), even the last refuge of routine and dexterous manual production becomes substitutable by reproducible capital.
+
+Academic discussions of this transition are often siloed across separate disciplines: macroeconomists model task shares and wages; public economists analyze optimal redistribution; game theorists and AI-governance scholars examine strategic bargaining and existential or systemic risk; behavioral economists study endogenous preferences; and philosophers of mind debate uploading and personal identity. This paper integrates all five strands into a single coherent formal framework. Our aim is not point forecasting, but identifying exact analytical thresholds where economic, political, and personal equilibria flip between qualitatively distinct regimes.
+
+The paper makes three contributions:
+\begin{enumerate}
+  \item \textbf{Unified Formal Model:} We formulate six compact theorems connecting task automation, capital obsolescence, distributional efficiency, asymmetric bargaining over scarce physical and orbital resources, endogenous-utility abundance, and identity-weighted augmentation choices.
+  \item \textbf{Machine-Checkable Specification and Numerical Verification:} Each core structural result is encoded in Lean~4 (\texttt{Formalization/PostLaborEconomy.lean}) and cross-checked with an executable Python verification suite (\texttt{simulations/verify\_model.py}).
+  \item \textbf{Verified Cross-Disciplinary Literature Synthesis:} All theoretical claims are anchored directly to 24 verified peer-reviewed articles, monographs, and working papers across economics, game theory, political economy, philosophy, and AI governance.
+\end{enumerate}
+
+\section{Related Literature}
+\paragraph{Automation, Labor Shares, and Transformative Growth.}
+\citet{zeira1998workers} pioneered the modeling of technologies that substitute machines for labor in discrete intermediate tasks. Building on this tradition, \citet{acemoglu2018race,acemoglu2019automation} decompose aggregate production into a continuum of tasks, contrasting the \emph{displacement effect} of automation with the \emph{reinstatement effect} of newly created tasks. Empirically, \citet{karabarbounis2014global} document an approximately five-percentage-point global decline in the corporate labor share over 35 years driven by declining relative investment prices under capital--labor substitution elasticity exceeding unity. Extending task frameworks to AI, \citet{aghion2019ai} show that automation in goods production combined with automation in idea production (Baumol's cost disease in reverse) can shift factor shares dramatically toward capital. \citet{trammell2023economic} and \citet{korinek2024scenarios} synthesize how self-replicating and self-improving AI systems drive wages and output when bounded task complexity allows full automation within finite time, while bottlenecks from irreproducible scarce factors (such as land and energy) reassert distributional pressure.
+
+\paragraph{Distribution, Equity, and Institutional Political Economy.}
+\citet{korinek2019ai} argue that the central economic challenge of AI is income distribution: without low-cost redistribution or institutional reform, labor-saving innovation can make displaced workers strictly worse off and rationally incentivize political resistance. Normative evaluation draws on the Bergson--Samuelson social welfare framework \citep{bergson1938reformulation}, Rawlsian concern for the least-advantaged position \citep{rawls1971theory}, and Sen's capability approach distinguishing material commodities from substantive freedoms \citep{sen1999development}. On the positive institutional side, \citet{acemoglu2005institutions} establish that political institutions determine whether economic institutions remain inclusive or become extractive, while \citet{nordhaus1975political} formalizes how short-term electoral horizons distort intertemporal policy choices relative to the social optimum.
+
+\paragraph{Strategic Bargaining and Superintelligence.}
+Cooperative division of surplus under asymmetric outside options builds on axiomatic Nash bargaining \citep{nash1950bargaining}, its nonsymmetric generalization \citep{kalai1977nonsymmetric}, and its strategic alternating-offers microfoundation \citep{binmore1986nash}, where patience and discount factors map directly into bargaining weights. In the context of advanced AI, \citet{bostrom2014superintelligence} analyzes decisive strategic advantages and multipolar versus unipolar equilibria, while \citet{bostrom2019vulnerable} examines how technological capability lowers the cost of unilateral disruption and reshapes global coordination demands.
+
+\paragraph{Endogenous Preferences and Personal Identity.}
+Standard welfare economics holds preferences fixed. Challenging this assumption, \citet{bowles1998endogenous} documents how markets and institutions shape preferences endogenously, and \citet{elster1983sour} distinguishes genuine autonomy from \emph{adaptive preferences} (``sour grapes'') formed in response to constrained feasible sets. Finally, evaluating mind uploading versus non-destructive simulation draws on the technical roadmap of whole brain emulation \citep{sandberg2008whole}, the economic analysis of emulated civilizations \citep{hanson2016em}, the philosophical analysis of the singularity and uploading \citep{chalmers2010singularity}, and \citet{parfit1984reasons}, whose reductionist account shifts normative weight from strict numerical identity to psychological connectedness and continuity (Relation~$R$).
+
+\section{Formal Model and Core Theorems}
+
+\subsection{Labor-Share Collapse and Capital Obsolescence}
+Consider an aggregate task-based production structure in which a fraction $I \in [0, 1]$ of tasks has been automated (producible by capital with efficiency $A_K > 0$ and stock $K > 0$), while the remaining fraction $1 - I$ requires human labor (efficiency $A_L > 0$, endowment $L > 0$). Under constant elasticity of substitution $\sigma > 1$ with $\rho = (\sigma - 1)/\sigma \in (0, 1)$, define the effective capital-to-labor intensity ratio $\kappa = (A_K K / (A_L L))^\rho > 0$. The equilibrium labor share of income is:
+\begin{equation}
+  s_L(I, \kappa) = \frac{1 - I}{1 - I + I \kappa}.
+  \label{eq:labor_share}
+\end{equation}
+
+\begin{theorem}[Task-Based Labor-Share Collapse]
+For all $I \in [0, 1]$ and $\kappa > 0$: (i) $0 \le s_L(I, \kappa) \le 1$; (ii) $s_L$ is strictly decreasing in the automation share $I$; (iii) for any $I > 0$, $s_L$ is strictly decreasing in $\kappa$; and (iv) at full task automation ($I = 1$), $s_L(1, \kappa) = 0$.
+\end{theorem}
+
+Now distinguish between \emph{complementary craft tools} (e.g., manual tools whose marginal product depends on human skill, unit cost $c_0$, productivity $A_0$) and \emph{self-contained automated factories} (physical AI systems with unit cost $c_1$, productivity $A_1$). Define the frontier-to-legacy efficiency ratio:
+\begin{equation}
+  r = \frac{A_1 / c_1}{A_0 / c_0} = \frac{A_1 c_0}{A_0 c_1} \ge 1.
+\end{equation}
+To compete on unit output cost, legacy capital must re-price to $p_0^{\mathrm{res}} = c_0 / r$. The \emph{economic obsolescence ratio} is $\Omega(r) = (r - 1)/r = 1 - 1/r$. If an owner holds a legacy asset with gross income stream $V_0 > 0$ under institutional property-rights enforcement probability $\pi \in [0, 1]$, net owner rent is:
+\begin{equation}
+  R_{\mathrm{net}}(V_0, \pi, r) = \pi \bigl(1 - \Omega(r)\bigr) V_0.
+\end{equation}
+
+\begin{theorem}[Capital Obsolescence and Rent Erosion]
+For all $r > 1$, $0 < \Omega(r) < 1$ and $\Omega(r)$ is strictly increasing in $r$. Moreover, $R_{\mathrm{net}}(V_0, \pi, r) = \pi V_0 / r$. Consequently, even perfect legal protection of property titles ($\pi = 1$) cannot prevent the economic value of legacy capital from approaching zero as $r \to \infty$.
+\end{theorem}
+
+This result clarifies an important conceptual distinction: \emph{legal property-rights persistence} ($\pi \approx 1$) and \emph{economic rent persistence} ($R_{\mathrm{net}}/V_0$) decouple sharply during physical-AI transitions. Craft tools retain value only in niches where human embodiment or provenance generates non-substitutable utility. Figure~\ref{fig:fig1} illustrates both mechanisms numerically.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../simulations/figures/fig1_labor_share_obsolescence.png}
+  \caption{(a) Decline of labor share $s_L(I, \kappa)$ across automation frontier $I$ and effective capital intensity $\kappa$. (b) Capital obsolescence ratio $\Omega(r)$ and resulting net legacy rent under full ($\pi=1.0$) and partial ($\pi=0.6$) property-rights enforcement.}
+  \label{fig:fig1}
+\end{figure}
+
+\subsection{Distribution Regimes: Work-Sharing vs. Concentrated Production and Transfers}
+Suppose frontier output under concentrated automated production is $Y_0 > 0$. Society compares two distributional mechanisms:
+\begin{itemize}
+  \item \textbf{Work-Sharing Regime ($W$):} Labor hours are divided broadly across the population to maintain broad employment and participation, incurring a specialization and coordination loss $\phi \in [0, 1)$ so net output is $Y_W = Y_0(1 - \phi)$.
+  \item \textbf{Concentrated Production with Transfers ($T$):} Production remains concentrated at the frontier, and a transfer tax rate $\tau \in [0, 1)$ redistributes income to displaced workers (population share $n_l \in (0, 1)$), incurring quadratic deadweight and administrative cost $\lambda \tau^2$ ($\lambda > 0$). Net distributable output is $Y_T(\tau) = Y_0(1 - \lambda \tau^2)$.
+\end{itemize}
+
+\begin{theorem}[Output Dominance Threshold]
+For $Y_0 > 0$, concentrated production with transfers strictly dominates work-sharing in total net output if and only if
+\begin{equation}
+  Y_T(\tau) > Y_W \iff \lambda \tau^2 < \phi \iff \tau < \sqrt{\phi / \lambda}.
+\end{equation}
+\end{theorem}
+
+Output dominance alone does not determine normative optimality. Under an isoelastic Bergson--Samuelson social welfare function \citep{bergson1938reformulation} with inequality-aversion parameter $\eta > 0$ (converging to log/Nash welfare at $\eta = 1$ and Rawlsian maximin as $\eta \to \infty$ \citep{rawls1971theory}), per-capita net incomes are $y_l(\tau) = \tau Y_T(\tau)/n_l$ and $y_h(\tau) = (1-\tau) Y_T(\tau)/(1-n_l)$. As shown in Figure~\ref{fig:fig2}, optimal redistribution balances equity gains against distortionary leakage. Critically, when political incumbents optimize over short electoral cycles \citep{nordhaus1975political} with a myopic discount factor $\beta_P < \beta_S$ (or respond disproportionately to concentrated capital owners), the enacted transfer rate $\tau_P$ falls persistently short of the social optimum $\tau_S^*$, creating a structural welfare gap even when $Y_T$ dominates $Y_W$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../simulations/figures/fig2_distribution_welfare.png}
+  \caption{(a) Net distributable output under transfer-tax regimes versus work-sharing ($\phi=0.16$). (b) Isoelastic Bergson--Samuelson social welfare ($\eta=1$, $n_l=0.8$) contrasting the socially optimal transfer rate against a myopic political equilibrium.}
+  \label{fig:fig2}
+\end{figure}
+
+\subsection{Pre- vs. Post-Superintelligence Asymmetric Bargaining}
+Once artificial agents achieve strategic parity or superiority, the core distributional problem shifts from intra-human labor taxation to bargaining over irreproducible physical endowments: land, critical minerals, energy grids, specialized compute clusters, and orbital slots. Normalize the total economic surplus generated by these endowments to $S > 0$.
+
+Model the interaction between an incumbent human coalition ($H$) and a superintelligent agent or coalition ($A$) as an asymmetric Nash bargaining problem \citep{nash1950bargaining,kalai1977nonsymmetric,binmore1986nash} with agent bargaining power $\beta \in (0, 1)$, reflecting differences in patience, decision speed, and strategic coordination. Let the disagreement (outside-option) payoffs be:
+\begin{equation}
+  d_H = V_H^0 - C_H, \qquad d_A = S - C_A,
+\end{equation}
+where $V_H^0$ is the incumbent's baseline claim, $C_H$ is the human enforcement/containment cost, and $C_A$ is the agent's unilateral acquisition cost (incorporating physical, energy, coordination, and alignment constraints). Define the \emph{cooperative surplus}:
+\begin{equation}
+  \Delta = S - (d_H + d_A).
+\end{equation}
+The asymmetric Nash solution allocates:
+\begin{equation}
+  x_H^* = d_H + (1 - \beta)\Delta, \qquad x_A^* = d_A + \beta \Delta.
+\end{equation}
+
+\begin{theorem}[Efficiency, Individual Rationality, and Regime Boundary]
+\leavevmode
+\begin{enumerate}
+  \item For all $S, d_H, d_A, \beta$, the allocation is budget-balanced: $x_H^* + x_A^* = S$.
+  \item Whenever $\Delta > 0$ and $\beta \in (0, 1)$, both parties strictly gain from cooperation ($x_H^* > d_H$ and $x_A^* > d_A$).
+  \item Under $d_H = V_H^0 - C_H$ and $d_A = S - C_A$, the cooperative surplus equals $\Delta = C_A + C_H - V_H^0$. Hence a cooperative (compute- and resource-sharing) equilibrium is strictly sustainable if and only if $C_A + C_H > V_H^0$.
+\end{enumerate}
+\end{theorem}
+
+This yields a stark regime distinction (Figure~\ref{fig:fig3}). In a \emph{pre-superintelligence} regime where physical supply chains, legal institutions, and alignment constraints keep $C_A$ substantial, cooperation dominates coercion. If post-superintelligence capability collapses unilateral acquisition cost ($C_A \to 0$) while incumbent claims remain large ($V_H^0 > C_H$), the cooperative surplus turns negative ($\Delta < 0$), tipping the equilibrium toward adversarial extraction. Even inside the cooperative region ($\Delta > 0$), rising strategic asymmetry ($\beta \to 1$) drives the human share of the cooperative surplus $(1 - \beta)\Delta$ toward zero.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{../simulations/figures/fig3_nash_bargaining_regimes.png}
+  \caption{Regime boundary of asymmetric Nash bargaining over scarce physical, energy, computational, and orbital resources ($V_H^0 = 60$). Cooperation holds above the dashed boundary $\Delta = 0$.}
+  \label{fig:fig3}
+\end{figure}
+
+\subsection{Endogenous Preferences and Perceived Abundance}
+Finite planetary energy, mineral, and orbital budgets impose hard ceilings on material consumption $c \in [0, \bar{C}]$. Following the endogenous-preference literature \citep{bowles1998endogenous}, allow subjective well-being to depend on both physical consumption $c$ and an endogenous aspiration/reference parameter $a > 0$:
+\begin{equation}
+  U(c, a) = u(c, a) - \gamma (a_0 - a)^2, \qquad u(c, a) = \frac{c}{c + a},
+\end{equation}
+where $a_0 > 0$ is the baseline cultural aspiration level and $\gamma \ge 0$ measures the psychological or institutional adjustment cost of shifting norms toward voluntary minimalism.
+
+\begin{theorem}[Perceived Abundance and Linear Resource Savings]
+For any fixed physical consumption $c > 0$: (i) $u(c, a)$ is strictly decreasing in $a$ (if $0 < a_1 < a_2$, then $u(c, a_2) < u(c, a_1)$); and (ii) to sustain any target gross satisfaction $\bar{u} \in (0, 1)$, the required physical consumption bundle is
+\begin{equation}
+  c^*(a) = \frac{\bar{u}}{1 - \bar{u}} \, a,
+\end{equation}
+which scales strictly linearly in $a$.
+\end{theorem}
+
+Lowering positional aspirations reduces required material throughput proportionally (Figure~\ref{fig:fig4}). However, following \citet{elster1983sour} and \citet{sen1999development}, normative evaluation must strictly separate \emph{autonomous voluntary minimalism} (chosen under expanded agency and information) from \emph{manipulated adaptive preference compression} (where scarce-resource regimes suppress aspirations to manufacture consent). A welfare-valid preference shift therefore requires both net-utility improvement $U(c, a^*) \ge U(c, a_0)$ and procedural autonomy preserving exit rights.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../simulations/figures/fig4_endogenous_abundance.png}
+  \caption{(a) Gross satisfaction $u(c, a) = c/(c+a)$ as a function of the aspiration parameter $a$ for fixed finite consumption bundles $c$. (b) Required physical resource throughput $c^*(a)$ to maintain target satisfaction $\bar{u}$.}
+  \label{fig:fig4}
+\end{figure}
+
+\subsection{Mind Uploading, Virtual Reality, and Parfitian Identity}
+Finally, consider individual choices over intelligence augmentation and post-scarcity embodiment \citep{sandberg2008whole,hanson2016em,chalmers2010singularity}. A biological agent with baseline welfare $W_0$ compares two pathways:
+\begin{itemize}
+  \item \textbf{Non-Destructive Virtual Reality / Augmentation (VR):} Preserves biological continuity with probability $1$, producing net welfare $W_{\mathrm{VR}} = W_0 + G_{\mathrm{VR}} - C_{\mathrm{VR}}$.
+  \item \textbf{Destructive Mind Uploading (UL):} Unlocks higher cognitive and experiential gains $G_{\mathrm{UL}} > G_{\mathrm{VR}}$ at compute/energy cost $C_{\mathrm{UL}}$, but requires destructive scanning. The agent assigns a subjective \emph{Parfitian psychological-continuity weight} $\psi \in [0, 1]$ \citep{parfit1984reasons} reflecting how strongly the agent values psychological connectedness and continuity (Relation~$R$) in a non-biological substrate relative to numerical biological identity. Expected self-weighted welfare is:
+  \begin{equation}
+    W_{\mathrm{UL}}(\psi) = \psi (W_0 + G_{\mathrm{UL}}) - C_{\mathrm{UL}}.
+  \end{equation}
+\end{itemize}
+
+\begin{theorem}[Identity-Continuity Preference Threshold]
+Assuming $W_0 + G_{\mathrm{UL}} > 0$, destructive mind uploading is strictly preferred to non-destructive VR if and only if
+\begin{equation}
+  \psi > \psi^* \equiv \frac{W_0 + G_{\mathrm{VR}} - C_{\mathrm{VR}} + C_{\mathrm{UL}}}{W_0 + G_{\mathrm{UL}}}.
+\end{equation}
+\end{theorem}
+
+Figure~\ref{fig:fig5} depicts this threshold for baseline parameters ($W_0=100, G_{\mathrm{VR}}=40, C_{\mathrm{VR}}=10, G_{\mathrm{UL}}=200, C_{\mathrm{UL}}=20$), yielding $\psi^* = 0.50$. Under strict biological-substrate chauvinism ($\psi = 0$), destructive uploading is never individually rational regardless of efficiency gains, leaving non-destructive VR as the dominant equilibrium pathway. Conversely, strong endorsement of Parfitian Relation~$R$ ($\psi \to 1$) shifts agents toward uploaded cognition, raising the aggregate demand for compute and energy and feeding back into the asymmetric resource-bargaining problem of Section~3.3.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{../simulations/figures/fig5_uploading_vs_vr.png}
+  \caption{Self-weighted expected welfare for destructive mind uploading versus non-destructive VR across psychological-continuity weights $\psi \in [0, 1]$.}
+  \label{fig:fig5}
+\end{figure}
+
+\section{Formal Verification and Computational Reproducibility}
+To ensure transparency and logical auditability, every core theorem is paired with two verification artifacts summarized in Table~\ref{tab:verification}:
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Mapping of core theorems across formal specification and numerical verification.}
+  \label{tab:verification}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Theorem & Lean 4 Declaration & Python Verification Test \\
+    \midrule
+    Theorem 1 (Labor share) & \texttt{laborShare\_nonneg}, \texttt{\_le\_one}, \texttt{\_full\_automation} & \texttt{test\_theorem\_1\_labor\_share\_collapse} \\
+    Theorem 2 (Obsolescence) & \texttt{obsolescence\_pos}, \texttt{\_lt\_one}, \texttt{netLegacyRent\_eq\_inverse\_ratio} & \texttt{test\_theorem\_2\_capital\_obsolescence} \\
+    Theorem 3 (Distribution) & \texttt{transfer\_dominates\_worksharing} & \texttt{test\_theorem\_3\_distribution\_regimes} \\
+    Theorem 4 (Bargaining) & \texttt{nash\_efficiency}, \texttt{\_individual\_rationality}, \texttt{cooperative\_regime\_iff} & \texttt{test\_theorem\_4\_asymmetric\_nash\_bargaining} \\
+    Theorem 5 (Abundance) & \texttt{abundance\_monotone\_in\_aspiration}, \texttt{requiredConsumption\_linear\_scaling} & \texttt{test\_theorem\_5\_endogenous\_abundance} \\
+    Theorem 6 (Identity) & \texttt{upload\_dominates\_vr\_iff} & \texttt{test\_theorem\_6\_uploading\_vs\_vr} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The Lean~4 formalization (\texttt{Formalization/PostLaborEconomy.lean}) states the algebraic results over the ordered field \texttt{Rat}. Because Lean~4/\texttt{lake} is not installed in the authoring sandbox environment, local Lean compilation was \emph{not} executed and is explicitly flagged for external checking via a standard Lean~4 toolchain. All six Python verification tests in \texttt{simulations/verify\_model.py} pass under \texttt{pytest} (6/6 passed), reproducing Figures~\ref{fig:fig1}--\ref{fig:fig5}.
+
+\section{Discussion and Limitations}
+Synthesizing these five mechanisms highlights deep structural couplings. Rapid task automation (Theorem~1) and capital obsolescence (Theorem~2) compress labor income and legacy capital rents even when legal titles persist, intensifying reliance on redistributive institutions that suffer from both deadweight leakage and short-term political myopia (Theorem~3). As strategic AI systems become credible bargaining counterparts over energy, compute, and orbital slots (Theorem~4), sustaining cooperative surplus requires institutions that maintain positive unilateral acquisition costs or robust commitment mechanisms. Under finite physical throughput, voluntary shifts in aspiration levels (Theorem~5) relax material constraints without requiring unbounded energy expansion---provided institutional safeguards prevent coercive preference compression. Finally, population-level attitudes toward personal identity (Theorem~6) govern whether post-scarcity demand shifts toward low-footprint VR or compute-intensive uploaded cognition, closing the loop back to resource bargaining.
+
+\paragraph{Limitations.}
+This working paper prioritizes analytical tractability over empirical calibration. First, the task-based model treats the automation frontier $I$ as exogenous rather than endogenously driven by R\&D allocation. Second, the two-player Nash bargaining game abstracts from multipolar competition among multiple AI systems and sovereign coalitions. Third, the endogenous-preference specification captures static reference shifts rather than dynamic hedonic adaptation. Fourth, the Lean~4 formalization uses rational arithmetic and has not yet been compiled locally. Addressing each limitation via dynamic stochastic equilibrium extensions and empirical task-exposure data offers a direct agenda for follow-on work.
+
+\section*{AI-Assistance Disclosure and Licensing}
+Portions of the literature verification, LaTeX formatting, Lean~4 drafting, and Python simulation code were developed with AI research assistance and audited for mathematical consistency and verified citations. Before submitting to any preprint server or journal, the author should review all claims, verify institutional/AI-disclosure policies, and run local Lean~4 type-checking. Code, Lean~4 files, and simulation scripts are released under the MIT License; paper text and figures are released under Creative Commons Attribution~4.0 International (CC~BY~4.0).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
