@@ -80,7 +80,7 @@ tar -czvf post-labor-asi-arxiv.tar.gz -C arxiv_bundle .
 
 ### Build Status
 - **Python verification (`simulations/verify_model.py`):** 6/6 tests passing (`pytest`), 5 figures generated locally.
-- **Lean 4 (`Formalization/PostLaborEconomy.lean`):** Core syntax carefully drafted over `Rat`; Lean 4 / `lake` was **not** installed in the authoring sandbox VM, so local compilation was not executed.
+- **Lean 4 (`Formalization/PostLaborEconomy.lean`):** Stated over `Rat`; compiled with Lean 4.37.1 on 26 December 2026 (exit code 0, no `sorry`, no added axiom).
 - **LaTeX (`paper/paper.tex`):** Verified compiling cleanly with `pdflatex` + `bibtex` (11 pages, zero errors/undefined citations).
 
 ## How to Cite
@@ -104,4 +104,4 @@ tar -czvf post-labor-asi-arxiv.tar.gz -C arxiv_bundle .
 - **Paper text and figures:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 ## Disclosure
-Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment. No automated submissions to external preprint servers have been made; see `submission/PREPRINT_CHECKLIST.md`.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0). No automated submissions to external preprint servers have been made; see `submission/PREPRINT_CHECKLIST.md`.

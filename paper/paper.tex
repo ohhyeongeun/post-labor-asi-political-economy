@@ -32,11 +32,13 @@
 
 \date{Working Paper --- December 2026}
 
+\usepackage{array}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-As embodied artificial intelligence (physical AI) and autonomous cognitive systems expand the automated frontier across both mental and manual tasks, standard macroeconomic, institutional, and philosophical frameworks face structural discontinuities. This working paper develops a unified, formally analyzed synthesis spanning five coupled dimensions of the post-labor and superintelligence transition: (1) task-based labor-share collapse and economic obsolescence of legacy capital (contrasting complementary craft tools against self-contained automated factories and evaluating property-rights persistence versus rent erosion); (2) distributional regimes comparing work-sharing against concentrated production with redistributive transfers under equity--equality trade-offs and myopic political cycles; (3) pre- versus post-superintelligence political economy modeled as asymmetric Nash bargaining over scarce physical, energy, computational, and orbital endowments; (4) endogenous-preference allocation equilibria demonstrating how voluntary shifts in aspiration levels generate perceived abundance under finite physical throughput; and (5) personal identity trade-offs between non-destructive virtual augmentation and destructive mind uploading under Parfitian psychological-continuity weights. Six core theorems are derived analytically, encoded in Lean~4 (\texttt{Formalization/PostLaborEconomy.lean}; core syntax audited, local compiler absent), and verified numerically in Python with accompanying simulation figures.
+As embodied artificial intelligence (physical AI) and autonomous cognitive systems expand the automated frontier across both mental and manual tasks, standard macroeconomic, institutional, and philosophical frameworks face structural discontinuities. This working paper develops a unified, formally analyzed synthesis spanning five coupled dimensions of the post-labor and superintelligence transition: (1) task-based labor-share collapse and economic obsolescence of legacy capital (contrasting complementary craft tools against self-contained automated factories and evaluating property-rights persistence versus rent erosion); (2) distributional regimes comparing work-sharing against concentrated production with redistributive transfers under equity--equality trade-offs and myopic political cycles; (3) pre- versus post-superintelligence political economy modeled as asymmetric Nash bargaining over scarce physical, energy, computational, and orbital endowments; (4) endogenous-preference allocation equilibria demonstrating how voluntary shifts in aspiration levels generate perceived abundance under finite physical throughput; and (5) personal identity trade-offs between non-destructive virtual augmentation and destructive mind uploading under Parfitian psychological-continuity weights. Six core theorems are derived analytically, encoded in Lean~4 (\texttt{Formalization/\allowbreak{}Post\allowbreak{}Labor\allowbreak{}Economy.\allowbreak{}lean}; compiled with Lean~4.37.1), and verified numerically in Python with accompanying simulation figures.
 \end{abstract}
 
 \noindent\textbf{Keywords:} post-labor economy; task automation; capital obsolescence; asymmetric Nash bargaining; superintelligence governance; endogenous preferences; personal identity; Parfitian continuity.\\
@@ -50,7 +52,7 @@ Academic discussions of this transition are often siloed across separate discipl
 The paper makes three contributions:
 \begin{enumerate}
   \item \textbf{Unified Formal Model:} We formulate six compact theorems connecting task automation, capital obsolescence, distributional efficiency, asymmetric bargaining over scarce physical and orbital resources, endogenous-utility abundance, and identity-weighted augmentation choices.
-  \item \textbf{Machine-Checkable Specification and Numerical Verification:} Each core structural result is encoded in Lean~4 (\texttt{Formalization/PostLaborEconomy.lean}) and cross-checked with an executable Python verification suite (\texttt{simulations/verify\_model.py}).
+  \item \textbf{Machine-Checkable Specification and Numerical Verification:} Each core structural result is encoded in Lean~4 (\texttt{Formalization/\allowbreak{}Post\allowbreak{}Labor\allowbreak{}Economy.\allowbreak{}lean}) and cross-checked with an executable Python verification suite (\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}).
   \item \textbf{Verified Cross-Disciplinary Literature Synthesis:} All theoretical claims are anchored directly to 24 verified peer-reviewed articles, monographs, and working papers across economics, game theory, political economy, philosophy, and AI governance.
 \end{enumerate}
 
@@ -98,7 +100,7 @@ This result clarifies an important conceptual distinction: \emph{legal property-
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{../simulations/figures/fig1_labor_share_obsolescence.png}
-  \caption{(a) Decline of labor share $s_L(I, \kappa)$ across automation frontier $I$ and effective capital intensity $\kappa$. (b) Capital obsolescence ratio $\Omega(r)$ and resulting net legacy rent under full ($\pi=1.0$) and partial ($\pi=0.6$) property-rights enforcement.}
+  \caption{(a) Decline of labor share $s_L(I, \kappa)$ across automation frontier $I$ and effective capital intensity $\kappa$. (b) Capital obsolescence ratio $\Omega(r)$ and resulting net legacy rent under full ($\pi=1.0$) and partial ($\pi=0.6$) property-rights enforcement. Source: author's model.}
   \label{fig:fig1}
 \end{figure}
 
@@ -121,7 +123,7 @@ Output dominance alone does not determine normative optimality. Under an isoelas
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{../simulations/figures/fig2_distribution_welfare.png}
-  \caption{(a) Net distributable output under transfer-tax regimes versus work-sharing ($\phi=0.16$). (b) Isoelastic Bergson--Samuelson social welfare ($\eta=1$, $n_l=0.8$) contrasting the socially optimal transfer rate against a myopic political equilibrium.}
+  \caption{(a) Net distributable output under transfer-tax regimes versus work-sharing ($\phi=0.16$). (b) Isoelastic Bergson--Samuelson social welfare ($\eta=1$, $n_l=0.8$) contrasting the socially optimal transfer rate against a myopic political equilibrium. Source: author's model.}
   \label{fig:fig2}
 \end{figure}
 
@@ -155,7 +157,7 @@ This yields a stark regime distinction (Figure~\ref{fig:fig3}). In a \emph{pre-s
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.68\textwidth]{../simulations/figures/fig3_nash_bargaining_regimes.png}
-  \caption{Regime boundary of asymmetric Nash bargaining over scarce physical, energy, computational, and orbital resources ($V_H^0 = 60$). Cooperation holds above the dashed boundary $\Delta = 0$.}
+  \caption{Regime boundary of asymmetric Nash bargaining over scarce physical, energy, computational, and orbital resources ($V_H^0 = 60$). Cooperation holds above the dashed boundary $\Delta = 0$. Source: author's model.}
   \label{fig:fig3}
 \end{figure}
 
@@ -179,7 +181,7 @@ Lowering positional aspirations reduces required material throughput proportiona
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{../simulations/figures/fig4_endogenous_abundance.png}
-  \caption{(a) Gross satisfaction $u(c, a) = c/(c+a)$ as a function of the aspiration parameter $a$ for fixed finite consumption bundles $c$. (b) Required physical resource throughput $c^*(a)$ to maintain target satisfaction $\bar{u}$.}
+  \caption{(a) Gross satisfaction $u(c, a) = c/(c+a)$ as a function of the aspiration parameter $a$ for fixed finite consumption bundles $c$. (b) Required physical resource throughput $c^*(a)$ to maintain target satisfaction $\bar{u}$. Source: author's model.}
   \label{fig:fig4}
 \end{figure}
 
@@ -205,7 +207,7 @@ Figure~\ref{fig:fig5} depicts this threshold for baseline parameters ($W_0=100, 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.66\textwidth]{../simulations/figures/fig5_uploading_vs_vr.png}
-  \caption{Self-weighted expected welfare for destructive mind uploading versus non-destructive VR across psychological-continuity weights $\psi \in [0, 1]$.}
+  \caption{Self-weighted expected welfare for destructive mind uploading versus non-destructive VR across psychological-continuity weights $\psi \in [0, 1]$. Source: author's model.}
   \label{fig:fig5}
 \end{figure}
 
@@ -214,32 +216,38 @@ To ensure transparency and logical auditability, every core theorem is paired wi
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Mapping of core theorems across formal specification and numerical verification.}
+  \caption{Mapping of core theorems across formal specification and numerical verification. Source: author's model.}
   \label{tab:verification}
-  \begin{tabular}{@{}lll@{}}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6cm}@{}}
     \toprule
     Theorem & Lean 4 Declaration & Python Verification Test \\
     \midrule
-    Theorem 1 (Labor share) & \texttt{laborShare\_nonneg}, \texttt{\_le\_one}, \texttt{\_full\_automation} & \texttt{test\_theorem\_1\_labor\_share\_collapse} \\
-    Theorem 2 (Obsolescence) & \texttt{obsolescence\_pos}, \texttt{\_lt\_one}, \texttt{netLegacyRent\_eq\_inverse\_ratio} & \texttt{test\_theorem\_2\_capital\_obsolescence} \\
-    Theorem 3 (Distribution) & \texttt{transfer\_dominates\_worksharing} & \texttt{test\_theorem\_3\_distribution\_regimes} \\
-    Theorem 4 (Bargaining) & \texttt{nash\_efficiency}, \texttt{\_individual\_rationality}, \texttt{cooperative\_regime\_iff} & \texttt{test\_theorem\_4\_asymmetric\_nash\_bargaining} \\
-    Theorem 5 (Abundance) & \texttt{abundance\_monotone\_in\_aspiration}, \texttt{requiredConsumption\_linear\_scaling} & \texttt{test\_theorem\_5\_endogenous\_abundance} \\
-    Theorem 6 (Identity) & \texttt{upload\_dominates\_vr\_iff} & \texttt{test\_theorem\_6\_uploading\_vs\_vr} \\
+    Theorem 1 (Labor share) & \texttt{labor\allowbreak{}Share\_\allowbreak{}nonneg}, \texttt{\_\allowbreak{}le\_\allowbreak{}one}, \texttt{\_\allowbreak{}full\_\allowbreak{}automation} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}labor\_\allowbreak{}share\_\allowbreak{}collapse} \\
+    Theorem 2 (Obsolescence) & \texttt{obsolescence\_\allowbreak{}pos}, \texttt{\_\allowbreak{}lt\_\allowbreak{}one}, \texttt{net\allowbreak{}Legacy\allowbreak{}Rent\_\allowbreak{}eq\_\allowbreak{}inverse\_\allowbreak{}ratio} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}capital\_\allowbreak{}obsolescence} \\
+    Theorem 3 (Distribution) & \texttt{transfer\_\allowbreak{}dominates\_\allowbreak{}worksharing} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}3\_\allowbreak{}distribution\_\allowbreak{}regimes} \\
+    Theorem 4 (Bargaining) & \texttt{nash\_\allowbreak{}efficiency}, \texttt{\_\allowbreak{}individual\_\allowbreak{}rationality}, \texttt{cooperative\_\allowbreak{}regime\_\allowbreak{}iff} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}4\_\allowbreak{}asymmetric\_\allowbreak{}nash\_\allowbreak{}bargaining} \\
+    Theorem 5 (Abundance) & \texttt{abundance\_\allowbreak{}monotone\_\allowbreak{}in\_\allowbreak{}aspiration}, \texttt{required\allowbreak{}Consumption\_\allowbreak{}linear\_\allowbreak{}scaling} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}endogenous\_\allowbreak{}abundance} \\
+    Theorem 6 (Identity) & \texttt{upload\_\allowbreak{}dominates\_\allowbreak{}vr\_\allowbreak{}iff} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}6\_\allowbreak{}uploading\_\allowbreak{}vs\_\allowbreak{}vr} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The Lean~4 formalization (\texttt{Formalization/PostLaborEconomy.lean}) states the algebraic results over the ordered field \texttt{Rat}. Because Lean~4/\texttt{lake} is not installed in the authoring sandbox environment, local Lean compilation was \emph{not} executed and is explicitly flagged for external checking via a standard Lean~4 toolchain. All six Python verification tests in \texttt{simulations/verify\_model.py} pass under \texttt{pytest} (6/6 passed), reproducing Figures~\ref{fig:fig1}--\ref{fig:fig5}.
+The Lean~4 formalization (\texttt{Formalization/\allowbreak{}Post\allowbreak{}Labor\allowbreak{}Economy.\allowbreak{}lean}) states the algebraic results over the ordered field \texttt{Rat}. The file was compiled with Lean~4.37.1 on 26 December 2026 and finished with exit code 0; it contains no \texttt{sorry} and no added axiom. All six Python verification tests in \texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py} pass under \texttt{pytest} (6/6 passed), reproducing Figures~\ref{fig:fig1}--\ref{fig:fig5}.
 
 \section{Discussion and Limitations}
 Synthesizing these five mechanisms highlights deep structural couplings. Rapid task automation (Theorem~1) and capital obsolescence (Theorem~2) compress labor income and legacy capital rents even when legal titles persist, intensifying reliance on redistributive institutions that suffer from both deadweight leakage and short-term political myopia (Theorem~3). As strategic AI systems become credible bargaining counterparts over energy, compute, and orbital slots (Theorem~4), sustaining cooperative surplus requires institutions that maintain positive unilateral acquisition costs or robust commitment mechanisms. Under finite physical throughput, voluntary shifts in aspiration levels (Theorem~5) relax material constraints without requiring unbounded energy expansion---provided institutional safeguards prevent coercive preference compression. Finally, population-level attitudes toward personal identity (Theorem~6) govern whether post-scarcity demand shifts toward low-footprint VR or compute-intensive uploaded cognition, closing the loop back to resource bargaining.
 
 \paragraph{Limitations.}
-This working paper prioritizes analytical tractability over empirical calibration. First, the task-based model treats the automation frontier $I$ as exogenous rather than endogenously driven by R\&D allocation. Second, the two-player Nash bargaining game abstracts from multipolar competition among multiple AI systems and sovereign coalitions. Third, the endogenous-preference specification captures static reference shifts rather than dynamic hedonic adaptation. Fourth, the Lean~4 formalization uses rational arithmetic and has not yet been compiled locally. Addressing each limitation via dynamic stochastic equilibrium extensions and empirical task-exposure data offers a direct agenda for follow-on work.
+This working paper prioritizes analytical tractability over empirical calibration. First, the task-based model treats the automation frontier $I$ as exogenous rather than endogenously driven by R\&D allocation. Second, the two-player Nash bargaining game abstracts from multipolar competition among multiple AI systems and sovereign coalitions. Third, the endogenous-preference specification captures static reference shifts rather than dynamic hedonic adaptation. Fourth, the Lean~4 formalization uses rational arithmetic and therefore covers the algebraic core and not the exponential or isoelastic forms. Addressing each limitation via dynamic stochastic equilibrium extensions and empirical task-exposure data offers a direct agenda for follow-on work.
+
+\section{Conclusion}
+Six results were derived in one framework. As automation widens, the labour share falls and older capital loses its rents even where legal title survives, so distribution comes to depend on transfers and on bargaining over scarce physical resources. Transfers outperform work-sharing only while their efficiency loss stays below the output that sharing gives up. Lower aspirations can make finite output feel abundant, though the same mechanism would also describe coerced contentment. These are properties of the model. Estimating the automation frontier and transfer losses from task-level data would show which of them matter in practice.
 
 \section*{AI-Assistance Disclosure and Licensing}
-Portions of literature verification, drafting, LaTeX formatting, Lean~4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean~4 (\texttt{lake}) compilation is pending verification outside the authoring environment. Code, Lean~4 formalizations, and simulation scripts are licensed under the MIT License; paper text and figures are licensed under Creative Commons Attribution~4.0 International (CC~BY~4.0).
+Portions of literature verification, drafting, LaTeX formatting, Lean~4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean~4.37.1 on 26 December 2026 (exit code 0). Code, Lean~4 formalizations, and simulation scripts are licensed under the MIT License; paper text and figures are licensed under Creative Commons Attribution~4.0 International (CC~BY~4.0).
+
+\medskip\noindent In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes and conclusion.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

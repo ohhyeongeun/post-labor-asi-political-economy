@@ -19,7 +19,7 @@ As embodied artificial intelligence (physical AI) and autonomous cognitive syste
 4. Endogenous-preference allocation equilibria demonstrating how voluntary shifts in aspiration levels generate perceived abundance under finite physical throughput; and
 5. Personal identity trade-offs between non-destructive virtual augmentation and destructive mind uploading under Parfitian psychological-continuity weights.
 
-Six core theorems are derived analytically, encoded in Lean 4 (`Formalization/PostLaborEconomy.lean`; local Lean compiler absent, syntax audited), and verified numerically in Python (`simulations/verify_model.py`, 6/6 tests passing).
+Six core theorems are derived analytically, encoded in Lean 4 (`Formalization/PostLaborEconomy.lean`; compiled with Lean 4.37.1), and verified numerically in Python (`simulations/verify_model.py`, 6/6 tests passing).
 
 ---
 
@@ -92,12 +92,18 @@ $$W_{\text{UL}}(\psi) > W_{\text{VR}} \iff \psi > \psi^* \equiv \frac{W_0 + G_{\
 
 ## 4. Verification Status
 
-- **Lean 4 (`Formalization/PostLaborEconomy.lean`):** Formalizes Theorems 1–6 over `Rat`. *Note:* Lean 4 / `lake` is not installed in the authoring sandbox VM; local compilation was not executed.
+- **Lean 4 (`Formalization/PostLaborEconomy.lean`):** Formalizes Theorems 1–6 over `Rat`. The file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0, no `sorry`, no added axiom).
 - **Python (`simulations/verify_model.py`):** 6/6 pytest verification checks passed; run `python3 simulations/verify_model.py` to generate Figures 1–5.
 - **LaTeX (`paper/paper.tex` / `paper/references.bib`):** Compiled with `pdflatex` and `bibtex` (11 pages, zero errors/undefined citations).
 
 ---
 
+## Conclusion
+
+Six results were derived in one framework. As automation widens, the labour share falls and older capital loses its rents even where legal title survives, so distribution comes to depend on transfers and on bargaining over scarce physical resources. Transfers outperform work-sharing only while their efficiency loss stays below the output that sharing gives up. Lower aspirations can make finite output feel abundant, though the same mechanism would also describe coerced contentment. These are properties of the model. Estimating the automation frontier and transfer losses from task-level data would show which of them matter in practice.
+
 ## 5. AI-Assistance Disclosure
 
-Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. Note that local Lean 4 (`lake`) compilation is pending verification outside the authoring environment.
+Portions of literature verification, drafting, LaTeX formatting, Lean 4 encoding, and Python verification scripts received AI research assistance; the human author remains fully responsible for all claims, citations, proofs, and interpretations. The Lean file was compiled with Lean 4.37.1 on 26 December 2026 (exit code 0).
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes and conclusion.
