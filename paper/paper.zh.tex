@@ -1,0 +1,248 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float,multirow}
+\xeCJKsetup{CJKspace=false}
+\newtheorem{theorem}{定理}
+
+\title{后劳动政治经济学、非对称谈判与内生同一性：\\面向物理AI与超级智能转型的形式综合}
+\author{吴贤根（Hyeon-Geun Oh）\\ 清州大学地籍学科，韩国清州\\ \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{工作论文——2026年12月\\[2pt] \small 中文译本；内容如有出入，以英文版为准}
+\begin{document}
+\maketitle
+\begin{abstract}
+随着具身人工智能（物理AI）与自主认知系统把自动化前沿扩展到脑力与体力任务，标准的宏观经济、制度与哲学框架面临结构性断裂。本工作论文提出一个统一且经形式分析的综合，涵盖后劳动与超级智能转型的五个相互耦合的维度：（1）基于任务的劳动份额崩塌与遗留资本的经济过时（对照互补性手工工具与自足的自动化工厂，并评估产权持续与租金侵蚀）；（2）比较工作分享与“集中生产加再分配转移”的分配体制，考虑公平—平等权衡与短视的政治周期；（3）把超级智能出现前后的政治经济，建模为围绕稀缺的物理、能源、计算与轨道禀赋的非对称Nash谈判；（4）内生偏好配置均衡，说明期望水平的自愿转变如何在有限的物质通量下产生感知的丰裕；（5）在Parfit式心理连续性权重下，非破坏性虚拟增强与破坏性心智上传之间的个人同一性权衡。六项核心定理以解析方式推导，写入Lean~4（\texttt{Formalization/\allowbreak{}Post\allowbreak{}Labor\allowbreak{}Economy.\allowbreak{}lean}；用Lean~4.37.1编译），并在Python中作数值验证，附有模拟图。
+\end{abstract}
+
+\noindent\textbf{关键词：}后劳动经济；任务自动化；资本过时；非对称Nash谈判；超级智能治理；内生偏好；个人同一性；Parfit式连续性\\
+\textbf{JEL分类号：}D63, E25, O33, P16, C78, D91
+
+\section{引言}
+技术变革在历史上重塑了劳动力市场，同时通过创造新的劳动密集型任务，使总体劳动份额大致保持稳定 \citep{acemoglu2018race,acemoglu2019automation}。然而，近来的实证证据记录了全球企业劳动份额的长期下降，并将其与资本品相对价格下跌相联系 \citep{karabarbounis2014global}；对变革性AI的理论分析则表明，足够通用的自动化可能完全打破长期平衡增长的规律 \citep{aghion2019ai,trammell2023economic,korinek2024scenarios}。当AI由信息处理延伸到具身机器人（物理AI）时，就连常规与灵巧体力生产这一最后的避难所，也会变得可由可再生产的资本所替代。
+
+关于这一转型的学术讨论往往分隔于不同学科之中：宏观经济学者为任务份额与工资建模；公共经济学者分析最优再分配；博弈论与AI治理学者考察策略谈判及生存性或系统性风险；行为经济学者研究内生偏好；心灵哲学家则辩论上传与个人同一性。本文把这五条线索整合进一个连贯的形式框架。本文的目的不是点预测，而是找出经济、政治与个人均衡在性质不同的体制之间翻转的精确解析阈值。
+
+本文作出三项贡献：
+\begin{enumerate}
+  \item \textbf{统一的形式模型：}本文提出六项紧凑定理，把任务自动化、资本过时、分配效率、围绕稀缺物理与轨道资源的非对称谈判、内生效用的丰裕以及按同一性加权的增强选择联系起来。
+  \item \textbf{可由机器检验的规约与数值验证：}每项核心结构结果都写入Lean~4（\texttt{Formalization/\allowbreak{}Post\allowbreak{}Labor\allowbreak{}Economy.\allowbreak{}lean}），并以可执行的Python验证套件（\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}）交叉核对。
+  \item \textbf{经核实的跨学科文献综合：}全部理论主张均直接依据24项经核实的同行评审论文、专著与工作论文，涵盖经济学、博弈论、政治经济学、哲学与AI治理。
+\end{enumerate}
+
+\section{相关文献}
+\paragraph{自动化、劳动份额与变革性增长。}
+\citet{zeira1998workers}开创了对在离散中间任务中以机器替代劳动的技术的建模。\citet{acemoglu2018race,acemoglu2019automation}承接这一传统，把总生产分解为任务连续统，对照自动化的\emph{替代效应}（displacement effect）与新创任务的\emph{复位效应}（reinstatement effect）。在实证上，\citet{karabarbounis2014global}记录了35年间全球企业劳动份额约五个百分点的下降，其动因是在资本—劳动替代弹性大于一的条件下，投资品相对价格下降。\citet{aghion2019ai}把任务框架扩展到AI，表明商品生产的自动化与思想生产的自动化相结合（反向的Baumol成本病），可使要素份额大幅转向资本。\citet{trammell2023economic}与\citet{korinek2024scenarios}综合说明，当有界的任务复杂度允许在有限时间内实现完全自动化时，能够自我复制与自我改进的AI系统如何推动工资与产出，而不可再生产的稀缺要素（如土地与能源）所造成的瓶颈又会重新带来分配压力。
+
+\paragraph{分配、公平与制度政治经济学。}
+\citet{korinek2019ai}主张，AI的核心经济挑战在于收入分配：若没有低成本的再分配或制度改革，节省劳动的创新会使被替代的工人境况严格变差，并使政治抵抗成为理性选择。规范性评价依据Bergson--Samuelson社会福利框架 \citep{bergson1938reformulation}、Rawls对处境最不利者的关注 \citep{rawls1971theory}，以及Sen区分物质商品与实质自由的能力进路 \citep{sen1999development}。在实证的制度方面，\citet{acemoglu2005institutions}确立了政治制度决定经济制度是保持包容还是变为榨取，\citet{nordhaus1975political}则将短期选举视野如何使跨期政策选择偏离社会最优加以形式化。
+
+\paragraph{策略谈判与超级智能。}
+在非对称外部选择下对剩余的合作分割，依据公理化Nash谈判 \citep{nash1950bargaining}、其非对称推广 \citep{kalai1977nonsymmetric}及其策略性的轮流出价微观基础 \citep{binmore1986nash}，其中耐心与贴现因子直接映射为谈判权重。在先进AI的背景下，\citet{bostrom2014superintelligence}分析了决定性战略优势以及多极与单极均衡，\citet{bostrom2019vulnerable}则考察技术能力如何降低单方面破坏的成本，并重塑全球协调的需求。
+
+\paragraph{内生偏好与个人同一性。}
+标准福利经济学把偏好视为固定。\citet{bowles1998endogenous}质疑这一假设，记录了市场与制度如何内生地塑造偏好；\citet{elster1983sour}则把真正的自主同因可行集受限而形成的\emph{适应性偏好}（“酸葡萄”）区分开来。最后，对心智上传与非破坏性模拟的评价，借鉴全脑仿真的技术路线图 \citep{sandberg2008whole}、仿真文明的经济分析 \citep{hanson2016em}、关于奇点与上传的哲学分析 \citep{chalmers2010singularity}，以及\citet{parfit1984reasons}；后者的还原论说明把规范权重由严格的数的同一性转移到心理的联结与连续（关系~$R$）。
+
+\section{形式模型与核心定理}
+
+\subsection{劳动份额崩塌与资本过时}
+考虑基于任务的总生产结构，其中比例为$I \in [0, 1]$的任务已自动化（可由效率为$A_K > 0$、存量为$K > 0$的资本生产），其余比例$1 - I$需要人类劳动（效率$A_L > 0$，禀赋$L > 0$）。在替代弹性恒定为$\sigma > 1$、$\rho = (\sigma - 1)/\sigma \in (0, 1)$的条件下，定义有效资本—劳动密集度比$\kappa = (A_K K / (A_L L))^\rho > 0$。均衡劳动收入份额为：
+\begin{equation}
+  s_L(I, \kappa) = \frac{1 - I}{1 - I + I \kappa}.
+  \label{eq:labor_share}
+\end{equation}
+
+\begin{theorem}[基于任务的劳动份额崩塌]
+对所有$I \in [0, 1]$与$\kappa > 0$：（i）$0 \le s_L(I, \kappa) \le 1$；（ii）$s_L$关于自动化份额$I$严格递减；（iii）对任意$I \in (0, 1)$，$s_L$关于$\kappa$严格递减；（iv）在任务完全自动化时（$I = 1$），$s_L(1, \kappa) = 0$。
+\end{theorem}
+
+现区分\emph{互补性手工工具}（如边际产品取决于人的技能的手动工具，单位成本$c_0$，生产率$A_0$）与\emph{自足的自动化工厂}（单位成本为$c_1$、生产率为$A_1$的物理AI系统）。定义前沿对遗留的效率比：
+\begin{equation}
+  r = \frac{A_1 / c_1}{A_0 / c_0} = \frac{A_1 c_0}{A_0 c_1} \ge 1.
+\end{equation}
+为在单位产出成本上竞争，遗留资本必须重新定价为$p_0^{\mathrm{res}} = c_0 / r$。\emph{经济过时比率}为$\Omega(r) = (r - 1)/r = 1 - 1/r$。若所有者持有总收入流为$V_0 > 0$的遗留资产，而制度性产权执行概率为$\pi \in [0, 1]$，则所有者的净租金为：
+\begin{equation}
+  R_{\mathrm{net}}(V_0, \pi, r) = \pi \bigl(1 - \Omega(r)\bigr) V_0.
+\end{equation}
+
+\begin{theorem}[资本过时与租金侵蚀]
+对所有$r > 1$，$0 < \Omega(r) < 1$，且$\Omega(r)$关于$r$严格递增。此外，$R_{\mathrm{net}}(V_0, \pi, r) = \pi V_0 / r$。因此，即使产权得到完全的法律保护（$\pi = 1$），也不能阻止遗留资本的经济价值在$r \to \infty$时趋于零。
+\end{theorem}
+
+这一结果澄清了一项重要的概念区分：在物理AI转型中，\emph{法律上的产权持续}（$\pi \approx 1$）与\emph{经济租金持续}（$R_{\mathrm{net}}/V_0$）会明显脱钩。手工工具只在人的具身性或来源能产生不可替代效用的小众领域保有价值。图~\ref{fig:fig1}以数值说明这两种机制。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../simulations/figures/fig1_labor_share_obsolescence.png}
+  \caption{（a）劳动份额$s_L(I, \kappa)$随自动化前沿$I$与有效资本密集度$\kappa$的下降。（b）资本过时比率$\Omega(r)$，以及在完全（$\pi=1.0$）与部分（$\pi=0.6$）产权执行下的遗留资产净租金。资料来源：作者的模型。}
+  \label{fig:fig1}
+\end{figure}
+
+\subsection{分配体制：工作分享与集中生产加转移}
+设集中自动化生产下的前沿产出为$Y_0 > 0$。社会比较两种分配机制：
+\begin{itemize}
+  \item \textbf{工作分享体制（$W$）：}把劳动时间广泛分配给全体人口，以保持普遍就业与参与，并承受专业化与协调损失$\phi \in [0, 1)$，故净产出为$Y_W = Y_0(1 - \phi)$。
+  \item \textbf{集中生产加转移（$T$）：}生产仍集中于前沿，以转移税率$\tau \in [0, 1)$向被替代的工人（人口份额$n_l \in (0, 1)$）再分配收入，并产生二次型的无谓损失与管理成本$\lambda \tau^2$（$\lambda > 0$）。可分配净产出为$Y_T(\tau) = Y_0(1 - \lambda \tau^2)$。
+\end{itemize}
+
+\begin{theorem}[产出占优阈值]
+当$Y_0 > 0$时，集中生产加转移在总净产出上严格优于工作分享，当且仅当
+\begin{equation}
+  Y_T(\tau) > Y_W \iff \lambda \tau^2 < \phi \iff \tau < \sqrt{\phi / \lambda}.
+\end{equation}
+\end{theorem}
+
+单凭产出占优并不能决定规范上的最优。在等弹性Bergson--Samuelson社会福利函数 \citep{bergson1938reformulation}下，不平等厌恶参数为$\eta > 0$（$\eta = 1$时收敛于对数/Nash福利，$\eta \to \infty$时收敛于Rawls最大化最小 \citep{rawls1971theory}），人均净收入为$y_l(\tau) = \tau Y_T(\tau)/n_l$与$y_h(\tau) = (1-\tau) Y_T(\tau)/(1-n_l)$。如图~\ref{fig:fig2}所示，最优再分配在公平收益与扭曲性漏损之间取得平衡。关键在于，当执政者在短选举周期内 \citep{nordhaus1975political}以短视贴现因子$\beta_P < \beta_S$作最优化（或对集中的资本所有者作出不成比例的回应）时，实际施行的转移率$\tau_P$会持续低于社会最优$\tau_S^*$，即使$Y_T$优于$Y_W$，也会造成结构性的福利缺口。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../simulations/figures/fig2_distribution_welfare.png}
+  \caption{（a）转移税体制与工作分享（$\phi=0.16$）下的可分配净产出。（b）等弹性Bergson--Samuelson社会福利（$\eta=1$，$n_l=0.8$），对照社会最优转移率与短视的政治均衡。资料来源：作者的模型。}
+  \label{fig:fig2}
+\end{figure}
+
+\subsection{超级智能前后的非对称谈判}
+一旦人工主体取得战略对等或优势，核心分配问题便由人类内部的劳动课税，转为围绕不可再生产的物理禀赋的谈判：土地、关键矿产、能源网络、专用计算集群与轨道位。将这些禀赋产生的经济总剩余标准化为$S > 0$。
+
+本文把在位的人类联盟（$H$）与超级智能主体或联盟（$A$）之间的互动，建模为非对称Nash谈判问题 \citep{nash1950bargaining,kalai1977nonsymmetric,binmore1986nash}，其中主体的谈判力为$\beta \in (0, 1)$，反映耐心、决策速度与战略协调的差异。设分歧点（外部选择）收益为：
+\begin{equation}
+  d_H = V_H^0 - C_H, \qquad d_A = S - C_A,
+\end{equation}
+其中$V_H^0$为在位者的基线主张，$C_H$为人类的执行/遏制成本，$C_A$为主体的单方面攫取成本（包含物理、能源、协调与对齐约束）。定义\emph{合作剩余}：
+\begin{equation}
+  \Delta = S - (d_H + d_A).
+\end{equation}
+非对称Nash解的分配为：
+\begin{equation}
+  x_H^* = d_H + (1 - \beta)\Delta, \qquad x_A^* = d_A + \beta \Delta.
+\end{equation}
+
+\begin{theorem}[效率、个体理性与体制边界]
+\leavevmode
+\begin{enumerate}
+  \item 对所有$S, d_H, d_A, \beta$，分配满足预算平衡：$x_H^* + x_A^* = S$。
+  \item 只要$\Delta > 0$且$\beta \in (0, 1)$，双方都从合作中严格获益（$x_H^* > d_H$且$x_A^* > d_A$）。
+  \item 在$d_H = V_H^0 - C_H$与$d_A = S - C_A$之下，合作剩余等于$\Delta = C_A + C_H - V_H^0$。因此，合作（共享算力与资源）均衡严格可持续，当且仅当$C_A + C_H > V_H^0$。
+\end{enumerate}
+\end{theorem}
+
+由此得出鲜明的体制区分（图~\ref{fig:fig3}）。在\emph{超级智能之前}的体制中，物理供应链、法律制度与对齐约束使$C_A$保持较高，合作优于强制。如果超级智能之后的能力使单方面攫取成本崩塌（$C_A \to 0$），而在位者的主张仍然较大（$V_H^0 > C_H$），合作剩余就转为负值（$\Delta < 0$），使均衡倾向对抗性攫取。即使在合作区域之内（$\Delta > 0$），战略不对称的加剧（$\beta \to 1$）也会使人类在合作剩余中的份额$(1 - \beta)\Delta$趋于零。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{../simulations/figures/fig3_nash_bargaining_regimes.png}
+  \caption{围绕稀缺物理、能源、计算与轨道资源的非对称Nash谈判的体制边界（$V_H^0 = 60$）。在虚线边界$\Delta = 0$之上，合作成立。资料来源：作者的模型。}
+  \label{fig:fig3}
+\end{figure}
+
+\subsection{内生偏好与感知丰裕}
+有限的行星能源、矿产与轨道预算，为物质消费$c \in [0, \bar{C}]$设定了硬上限。依照内生偏好文献 \citep{bowles1998endogenous}，令主观幸福感同时取决于物质消费$c$与内生的期望/参照参数$a > 0$：
+\begin{equation}
+  U(c, a) = u(c, a) - \gamma (a_0 - a)^2, \qquad u(c, a) = \frac{c}{c + a},
+\end{equation}
+其中$a_0 > 0$为基线文化期望水平，$\gamma \ge 0$衡量使规范转向自愿简约的心理或制度调整成本。
+
+\begin{theorem}[感知丰裕与线性资源节约]
+对任意固定的物质消费$c > 0$：（i）$u(c, a)$关于$a$严格递减（若$0 < a_1 < a_2$，则$u(c, a_2) < u(c, a_1)$）；（ii）为维持任一目标总满足度$\bar{u} \in (0, 1)$，所需的物质消费束为
+\begin{equation}
+  c^*(a) = \frac{\bar{u}}{1 - \bar{u}} \, a,
+\end{equation}
+它关于$a$严格线性变化。
+\end{theorem}
+
+降低地位性期望会按比例减少所需的物质通量（图~\ref{fig:fig4}）。然而，依照\citet{elster1983sour}与\citet{sen1999development}，规范评价必须严格区分\emph{自主的自愿简约}（在能动性与信息扩大的条件下选择）与\emph{受操纵的适应性偏好压缩}（资源稀缺的体制压低期望以制造同意）。因此，福利上有效的偏好转变，既要求净效用改善$U(c, a^*) \ge U(c, a_0)$，也要求保有退出权的程序自主。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../simulations/figures/fig4_endogenous_abundance.png}
+  \caption{（a）在固定的有限消费束$c$下，总满足度$u(c, a) = c/(c+a)$作为期望参数$a$的函数。（b）为维持目标满足度$\bar{u}$所需的物质资源通量$c^*(a)$。资料来源：作者的模型。}
+  \label{fig:fig4}
+\end{figure}
+
+\subsection{心智上传、虚拟现实与Parfit式同一性}
+最后，考虑个人对智能增强与后稀缺具身的选择 \citep{sandberg2008whole,hanson2016em,chalmers2010singularity}。基线福利为$W_0$的生物主体比较两条路径：
+\begin{itemize}
+  \item \textbf{非破坏性虚拟现实/增强（VR）：}以概率$1$保持生物连续性，产生净福利$W_{\mathrm{VR}} = W_0 + G_{\mathrm{VR}} - C_{\mathrm{VR}}$。
+  \item \textbf{破坏性心智上传（UL）：}以算力/能源成本$C_{\mathrm{UL}}$带来更高的认知与体验收益$G_{\mathrm{UL}} > G_{\mathrm{VR}}$，但需要破坏性扫描。主体赋予主观的\emph{Parfit式心理连续性权重}$\psi \in [0, 1]$ \citep{parfit1984reasons}，反映相对于生物学上的数的同一性，主体在多大程度上重视非生物基质中的心理联结与连续（关系~$R$）。按自我加权的期望福利为：
+\begin{equation}
+    W_{\mathrm{UL}}(\psi) = \psi (W_0 + G_{\mathrm{UL}}) - C_{\mathrm{UL}}.
+  \end{equation}
+\end{itemize}
+
+\begin{theorem}[同一性—连续性偏好阈值]
+假设$W_0 + G_{\mathrm{UL}} > 0$，则破坏性心智上传严格优于非破坏性VR，当且仅当
+\begin{equation}
+  \psi > \psi^* \equiv \frac{W_0 + G_{\mathrm{VR}} - C_{\mathrm{VR}} + C_{\mathrm{UL}}}{W_0 + G_{\mathrm{UL}}}.
+\end{equation}
+\end{theorem}
+
+图~\ref{fig:fig5}描绘基线参数（$W_0=100, G_{\mathrm{VR}}=40, C_{\mathrm{VR}}=10, G_{\mathrm{UL}}=200, C_{\mathrm{UL}}=20$）下的这一阈值，得$\psi^* = 0.50$。在严格的生物基质沙文主义下（$\psi = 0$），无论效率收益如何，破坏性上传都绝非个体理性的选择，非破坏性VR因而成为占优的均衡路径。反之，强烈认同Parfit式关系~$R$（$\psi \to 1$）会使主体转向上传的认知，抬高对算力与能源的总需求，并反馈到第3.3节的非对称资源谈判问题。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{../simulations/figures/fig5_uploading_vs_vr.png}
+  \caption{在心理连续性权重$\psi \in [0, 1]$范围内，破坏性心智上传与非破坏性VR的自我加权期望福利。资料来源：作者的模型。}
+  \label{fig:fig5}
+\end{figure}
+
+\section{形式化验证与计算可重复性}
+为确保透明与逻辑上的可审计性，每项核心定理都配有两种验证产物，汇总于表~\ref{tab:verification}：
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{核心定理在形式规约与数值验证之间的对应。资料来源：作者的模型。}
+  \label{tab:verification}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6cm}@{}}
+    \toprule
+    定理 & Lean 4声明 & Python验证测试 \\
+    \midrule
+    定理1（劳动份额） & \texttt{labor\allowbreak{}Share\_\allowbreak{}nonneg}, \texttt{\_\allowbreak{}le\_\allowbreak{}one}, \texttt{\_\allowbreak{}full\_\allowbreak{}automation} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}1\_\allowbreak{}labor\_\allowbreak{}share\_\allowbreak{}collapse} \\
+    定理2（过时） & \texttt{obsolescence\_\allowbreak{}pos}, \texttt{\_\allowbreak{}lt\_\allowbreak{}one}, \texttt{net\allowbreak{}Legacy\allowbreak{}Rent\_\allowbreak{}eq\_\allowbreak{}inverse\_\allowbreak{}ratio} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}2\_\allowbreak{}capital\_\allowbreak{}obsolescence} \\
+    定理3（分配） & \texttt{transfer\_\allowbreak{}dominates\_\allowbreak{}worksharing} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}3\_\allowbreak{}distribution\_\allowbreak{}regimes} \\
+    定理4（谈判） & \texttt{nash\_\allowbreak{}efficiency}, \texttt{\_\allowbreak{}individual\_\allowbreak{}rationality}, \texttt{cooperative\_\allowbreak{}regime\_\allowbreak{}iff} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}4\_\allowbreak{}asymmetric\_\allowbreak{}nash\_\allowbreak{}bargaining} \\
+    定理5（丰裕） & \texttt{abundance\_\allowbreak{}monotone\_\allowbreak{}in\_\allowbreak{}aspiration}, \texttt{required\allowbreak{}Consumption\_\allowbreak{}linear\_\allowbreak{}scaling} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}endogenous\_\allowbreak{}abundance} \\
+    定理6（同一性） & \texttt{upload\_\allowbreak{}dominates\_\allowbreak{}vr\_\allowbreak{}iff} & \texttt{test\_\allowbreak{}theorem\_\allowbreak{}6\_\allowbreak{}uploading\_\allowbreak{}vs\_\allowbreak{}vr} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Lean~4形式化（\texttt{Formalization/\allowbreak{}Post\allowbreak{}Labor\allowbreak{}Economy.\allowbreak{}lean}）在有序域\texttt{Rat}上陈述代数结果。该文件已于2026年12月26日用Lean~4.37.1编译，退出码为0；其中不含\texttt{sorry}，也没有新增公理。\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}中的六项Python验证测试在\texttt{pytest}下全部通过（6/6通过），并重现图~\ref{fig:fig1}--\ref{fig:fig5}。
+
+\section{讨论与局限}
+综合这五种机制，可见深层的结构耦合。快速的任务自动化（定理~1）与资本过时（定理~2），即使在法律产权持续的情况下，也会压缩劳动收入与遗留资本租金，从而加深对再分配制度的依赖，而这些制度既有无谓漏损，又受短期政治短视之累（定理~3）。随着战略性AI系统成为能源、算力与轨道位方面可信的谈判对手（定理~4），维持合作剩余需要能够保持正的单方面攫取成本的制度，或稳健的承诺机制。在有限的物质通量下，期望水平的自愿转变（定理~5）可放松物质约束，而不需要无限的能源扩张，前提是制度保障能防止强制性的偏好压缩。最后，人口层面对个人同一性的态度（定理~6）决定后稀缺需求是转向低足迹的VR，还是转向算力密集的上传认知，从而使回路重新闭合于资源谈判。
+
+\paragraph{局限。}
+本工作论文把解析上的易处理性置于经验校准之上。第一，基于任务的模型把自动化前沿$I$视为外生，而非由研发配置内生驱动。第二，两人Nash谈判博弈略去了多个AI系统与主权联盟之间的多极竞争。第三，内生偏好的设定刻画的是静态的参照变动，而非动态的享乐适应。第四，Lean~4形式化采用有理数算术，因此涵盖的是代数核心，而非指数或等弹性形式。以动态随机均衡扩展与任务暴露的经验数据处理每一项局限，是后续工作的直接议程。
+
+\section{结论}
+本文在一个框架内推导出六项结果。随着自动化扩展，劳动份额下降，较旧的资本即使仍有法律产权也会丧失租金，因此分配便取决于转移，以及围绕稀缺物理资源的谈判。只有当效率损失低于工作分享所放弃的产出时，转移才优于工作分享。较低的期望可使有限的产出令人感到丰裕，但同一机制也可用来描述被强制的满足。这些都是模型的性质。以任务层级的数据估计自动化前沿与转移损失，便可显示其中哪些在现实中重要。
+
+\section*{人工智能辅助声明与许可}
+文献核实、起草、LaTeX排版、Lean~4编码与Python验证脚本的部分工作得到人工智能研究辅助；全部主张、引文、证明与解释均由人类作者负完全责任。Lean文件已于2026年12月26日用Lean~4.37.1编译（退出码0）。代码、Lean~4形式化与模拟脚本采用MIT许可；论文文字与图采用知识共享署名4.0国际许可（CC~BY~4.0）。
+
+\medskip\noindent 在2026年12月26日的修订中，使用Claude（Anthropic）对照Crossref核查文献记录，编译Lean文件（Lean 4.37.1，退出码0），起草新增的资料来源说明与结论，更正定理~1第（iii）款的适用范围，并准备本中文译本。
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
