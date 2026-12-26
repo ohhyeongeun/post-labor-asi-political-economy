@@ -50,7 +50,7 @@ With automated task fraction $I \in [0, 1]$ and effective capital-to-labor inten
 
 $$s_L(I, \kappa) = \frac{1 - I}{1 - I + I \kappa}.$$
 
-- $0 \le s_L(I, \kappa) \le 1$, strictly decreasing in $I$ and (for $I > 0$) in $\kappa$.
+- $0 \le s_L(I, \kappa) \le 1$, strictly decreasing in $I$ and (for $0 < I < 1$) in $\kappa$.
 - At full automation ($I = 1$), $s_L(1, \kappa) = 0$.
 
 ### Theorem 2 — Capital Obsolescence and Rent Erosion
