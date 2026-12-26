@@ -2,7 +2,7 @@
 
 **A Formal Synthesis for the Physical-AI and Superintelligence Transition**
 
-Author: **Hyeon-Geun Oh (오현근)**, Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea · ORCID: [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
+Author: **Hyeon-Geun Oh (오현근)**, Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea · ORCID: [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25415111.svg)](https://doi.org/10.5281/zenodo.25415111)
 [![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE)
